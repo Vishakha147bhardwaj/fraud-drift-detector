@@ -15,3 +15,8 @@ data/*.csv
 frontned/node_modules/
 frontend/.next/
 frontend/.env.local
+
+# Next.js dependencies & build artifacts
+node_modules/
+.next/
+.env.local
