@@ -20,3 +20,4 @@ frontend/.env.local
 node_modules/
 .next/
 .env.local
+*.csv
