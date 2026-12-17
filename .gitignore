@@ -11,3 +11,7 @@ data/*.csv
 
 # macOS system files
 .DS_Store
+# Next.js
+frontned/node_modules/
+frontend/.next/
+frontend/.env.local
