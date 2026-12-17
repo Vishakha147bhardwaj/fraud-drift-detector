@@ -1,0 +1,13 @@
+# Secrets & Environment Variables
+.env
+
+# Python Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# Large Datasets (Keep folder structure, ignore heavy CSVs)
+data/*.csv
+
+# macOS system files
+.DS_Store
