@@ -21,3 +21,4 @@ node_modules/
 .next/
 .env.local
 *.csv
+!backend/data/sample_*.csv

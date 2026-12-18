@@ -55,7 +55,7 @@ interface LogEntry {
 /* ────────────────────────────────────────────────────────────
    Config
    ──────────────────────────────────────────────────────────── */
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:8000";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 const SAMPLE_SIZE = 4000;
 const MIN_T = 0.005;
 const MAX_T = 0.1;
@@ -194,7 +194,7 @@ export default function FraudDriftDashboard() {
       setSyncing(true);
       try {
         const res = await fetch(
-          `${API_BASE}/api/evaluate?kl_threshold=${query}&sample_size=${SAMPLE_SIZE}`,
+          `${API_BASE_URL}/api/evaluate?kl_threshold=${query}&sample_size=${SAMPLE_SIZE}`,
           { signal: ctrl.signal }
         );
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -228,7 +228,7 @@ export default function FraudDriftDashboard() {
     setReportError(null);
     document.getElementById("incident")?.scrollIntoView({ behavior: "smooth", block: "start" });
     try {
-      const res = await fetch(`${API_BASE}/api/explain`, {
+      const res = await fetch(`${API_BASE_URL}/api/explain`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ kl_threshold: query, sample_size: SAMPLE_SIZE }),
@@ -314,7 +314,7 @@ export default function FraudDriftDashboard() {
             </dl>
             <div className="mt-4 flex items-center gap-2 border-t border-[var(--line)] pt-3 font-mono text-[11px] text-[var(--muted)]">
               <StatusDot state={isDemo ? "warn" : syncing ? "busy" : "ok"} />
-              <span className="truncate">{API_BASE.replace(/^https?:\/\//, "")}</span>
+              <span className="truncate">{API_BASE_URL.replace(/^https?:\/\//, "")}</span>
             </div>
           </div>
         </aside>
@@ -384,7 +384,7 @@ export default function FraudDriftDashboard() {
                   <div className="flex items-start gap-2.5 rounded-xl border border-[var(--warn-line)] bg-[var(--warn-soft)] px-4 py-2.5 text-[13px] text-[var(--warn)]">
                     <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>
-                      Can&apos;t reach <code className="font-mono text-xs">{API_BASE}</code>, so you&apos;re seeing sample data.
+                      Can&apos;t reach <code className="font-mono text-xs">{API_BASE_URL}</code>, so you&apos;re seeing sample data.
                     </span>
                   </div>
                 </motion.div>
